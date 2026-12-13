@@ -5,6 +5,12 @@ Projeto desenvolvido para a disciplina de Estrutura de Dados I da UFPB. A propos
 
 O repositório também inclui os slides usados para explicar o algoritmo e suas aplicações.
 
+- Aluno: Pedro Henrique Lins Simões Gomide
+- Matrícula: 20250018172
+- Algoritmo escolhido: Union-Find (conjuntos disjuntos)
+
+Vídeo da apresentação: link ainda não disponível.
+
 ## Como funciona
 
 No início, cada elemento pertence a um grupo separado e é sua própria raiz. A operação Find encontra a raiz de um elemento; Union une dois grupos quando suas raízes são diferentes. Dois elementos pertencem ao mesmo grupo quando têm a mesma raiz.
@@ -25,6 +31,36 @@ make run
 ```
 
 O comando compila os arquivos `main.c` e `union_find.c`, gera `output/union_find` e executa o programa. O exemplo ativo começa com seis grupos, realiza quatro chamadas de Union e termina com três grupos. A última união é repetida, então a contagem não muda. As buscas também imprimem no terminal os caminhos percorridos até as raízes.
+
+Para compilar e executar separadamente:
+
+```sh
+mkdir -p output
+gcc -std=c17 -Wall -Wextra -Wpedantic -Werror main.c union_find.c -o output/union_find
+./output/union_find
+```
+
+### Entrada e saída do exemplo
+
+O programa atual não lê dados pelo terminal: os seis elementos e as ligações estão definidos em `main.c`. O exemplo realiza as uniões `(0, 1)`, `(1, 2)`, `(3, 4)` e `(0, 2)`. Para experimentar outras entradas no programa em C, é necessário alterar esse arquivo e compilar novamente.
+
+Saída do exemplo ativo:
+
+```text
+Grupos iniciais: 6
+Caminho: 0
+Caminho: 1
+Após Union(0, 1): 5 grupos
+Caminho: 1 -> 0
+Caminho: 2
+Após Union(1, 2): 4 grupos
+Caminho: 3
+Caminho: 4
+Após Union(3, 4): 3 grupos
+Caminho: 0
+Caminho: 2 -> 0
+Após Union(0, 2), repetida: 3 grupos
+```
 
 O arquivo `main.c` contém outras duas etapas comentadas: uma busca em um único elemento e uma demonstração da compressão de caminho. Para executá-las, deixe apenas o bloco desejado ativo e compile novamente.
 
