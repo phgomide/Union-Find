@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Union-Find Lab | Estrutura de Dados I</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Public+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Floating Liquid Glass Header -->
+  <header class="glass-bar top-bar">
+    <div class="brand-group">
+      <span class="brand-kicker">ESTRUTURA DE DADOS I &middot; UFPB</span>
+      <h1 class="brand-title">UNION-FIND</h1>
+    </div>
+
+    <div class="stats-pill-group">
+      <div class="stat-chip">
+        <span class="stat-label">VÉRTICES</span>
+        <span id="stat-n" class="stat-value">0</span>
+      </div>
+      <div class="stat-chip accent">
+        <span class="stat-label">GRUPOS</span>
+        <span id="stat-groups" class="stat-value">0</span>
+      </div>
+      <div class="stat-chip">
+        <span class="stat-label">COMPLEXIDADE</span>
+        <span id="complexity" class="stat-value mono"></span>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button id="btn-preset-8" class="btn btn-secondary" title="Cria 8 vértices isolados (0..7)">
+        Reset 8 Vértices
+      </button>
+      <button id="btn-clear" class="btn btn-ghost" title="Limpa todos os vértices">
+        Limpar
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="workspace">
+    <!-- Left / Center: Interactive Canvas -->
+    <section class="canvas-stage" aria-label="Área interativa do grafo Union-Find">
+      <div class="canvas-hint glass-pill" id="canvas-hint">
+        Clique no fundo para criar &middot; Arraste para mover &middot; Clique com o botão direito para remover &middot; Selecione vértices para as operações
+      </div>
+
+      <svg id="uf-svg" class="uf-svg" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrow-parent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0B437D" />
+          </marker>
+          <marker id="arrow-active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2E90FA" />
+          </marker>
+          <filter id="node-shadow" x="-25%" y="-25%" width="150%" height="150%">
+            <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#042557" flood-opacity="0.14" />
+          </filter>
+        </defs>
+        <g id="edges-layer"></g>
+        <g id="pulses-layer"></g>
+        <g id="nodes-layer"></g>
+      </svg>
+
+      <!-- Floating Toast for Apple-style Spring Feedback -->
+      <div id="toast" class="glass-toast" role="status" aria-live="polite"></div>
+
+      <!-- Floating Liquid Glass Action Dock -->
+      <div class="glass-dock" role="toolbar" aria-label="Controles do algoritmo">
+        <button id="btn-add-node" class="dock-btn" title="Adicionar novo vértice">
+          <span class="dock-icon">+</span>
+          <span>Novo Vértice</span>
+        </button>
+
+        <button id="btn-remove-node" class="dock-btn" title="Remover o vértice selecionado em A">
+          <span>Excluir A</span>
+        </button>
+
+        <div class="dock-divider"></div>
+
+        <div class="dock-selectors">
+          <label class="select-chip">
+            <span>A</span>
+            <select id="select-a" aria-label="Elemento A"></select>
+          </label>
+          <label class="select-chip">
+            <span>B</span>
+            <select id="select-b" aria-label="Elemento B"></select>
+          </label>
+        </div>
+
+        <button id="btn-union" class="dock-btn primary">
+          <span>uf_union(A, B)</span>
+        </button>
+        <button id="btn-find" class="dock-btn accent-outline">
+          <span>uf_find(A)</span>
+        </button>
+        <button id="btn-connected" class="dock-btn">
+          <span>Comparar grupos</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Right Inspector Panel -->
+    <aside class="inspector">
+      <section class="card options-card" aria-labelledby="options-title">
+        <h2 id="options-title" class="card-title">OTIMIZAÇÕES</h2>
+        <label for="union-policy">Política de união</label>
+        <select id="union-policy"><option value="size" selected>Por tamanho</option><option value="simple">Sem tamanho</option></select>
+        <label class="compression-option"><input type="checkbox" id="compression" checked> Compressão de caminho</label>
+        <p id="policy-note">Tamanho é válido apenas nas raízes. Ao mudar a política com ligações, será pedido um reinício.</p>
+      </section>
+      <!-- Arrays Card -->
+      <section class="card arrays-card">
+        <div class="card-header">
+          <span class="section-num">01</span>
+          <div>
+            <div class="card-kicker">ESTADO EM MEMÓRIA</div>
+            <h2 class="card-title">VETORES DO ESTADO</h2>
+          </div>
+        </div>
+        <label for="scenario-select">Exemplo do terminal</label>
+        <select id="scenario-select" aria-describedby="scenario-help">
+          <option value="custom">Personalizado (estado atual)</option>
+          <option value="one">Etapa 1 · Find de 0</option>
+          <option value="two">Etapa 2 · Find de 3</option>
+          <option value="three">Etapa 3 · Union, início</option>
+          <option value="three-final">Etapa 3 · Union, resultado final</option>
+        </select>
+        <p id="scenario-help">Personalizado mantém o estado atual. Crie, remova e una elementos livremente.</p>
+        <button id="restore-scenario" class="btn btn-secondary" disabled>Restaurar exemplo</button>
+        <div id="arrays-container" class="arrays-grid"></div>
+      </section>
+
+      <!-- Live C Code Card -->
+      <section class="card code-card">
+        <div class="card-header">
+          <span class="section-num">02</span>
+          <div>
+            <div class="card-kicker">EXECUÇÃO SINCRONIZADA</div>
+            <h2 class="card-title">CÓDIGO C / SIMULAÇÃO</h2>
+          </div>
+          <div class="tab-pills" role="tablist">
+            <button class="tab-pill active" data-tab="find" role="tab" aria-selected="true">uf_find</button>
+            <button class="tab-pill" data-tab="union" role="tab" aria-selected="false">uf_union</button>
+          </div>
+        </div>
+
+        <p id="code-disclaimer" class="code-disclaimer">O JavaScript executa a simulação; o C abaixo ilustra a variante selecionada.</p>
+        <div class="speed-controls">
+          <div class="segmented-control" role="group" aria-label="Velocidade de execução">
+            <button class="seg-btn active" data-speed="instant">Instantâneo</button>
+            <button class="seg-btn" data-speed="slow">Lento</button>
+            <button class="seg-btn" data-speed="step">Debugger</button>
+          </div>
+          <button id="btn-next-step" class="btn-next-step" disabled title="Avançar para a próxima linha (Espaço ou Seta Direita)">
+            &#9654; Próximo Passo
+          </button>
+        </div>
+
+        <div id="code-find" class="code-view active"></div>
+
+        <div id="code-union" class="code-view"></div>
+
+        <div id="step-caption" class="step-strip">
+          <span class="asterisk">*</span>
+          <span id="step-text">Selecione dois vértices ou clique em uma operação para acompanhar passo a passo.</span>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
