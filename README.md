@@ -30,7 +30,7 @@ São necessários GCC com suporte a C17 e Make. Na pasta do projeto, execute:
 make run
 ```
 
-O comando compila os arquivos `main.c` e `union_find.c`, gera `output/union_find` e executa o programa. O exemplo ativo começa com seis grupos, realiza quatro chamadas de Union e termina com três grupos. A última união é repetida, então a contagem não muda. As buscas também imprimem no terminal os caminhos percorridos até as raízes.
+O comando compila os arquivos `main.c` e `union_find.c`, gera `output/union_find` e executa o programa. Depois, informe os dados solicitados no terminal.
 
 Para compilar e executar separadamente:
 
@@ -42,27 +42,43 @@ gcc -std=c17 -Wall -Wextra -Wpedantic -Werror main.c union_find.c -o output/unio
 
 ### Entrada e saída do exemplo
 
-O programa atual não lê dados pelo terminal: os seis elementos e as ligações estão definidos em `main.c`. O exemplo realiza as uniões `(0, 1)`, `(1, 2)`, `(3, 4)` e `(0, 2)`. Para experimentar outras entradas no programa em C, é necessário alterar esse arquivo e compilar novamente.
+Informe, nesta ordem:
 
-Saída do exemplo ativo:
+1. A quantidade positiva de elementos. Os índices vão de `0` até essa quantidade menos 1.
+2. A quantidade de ligações, seguida de um par de índices `a b` para cada ligação. Após cada par, o programa mostra a quantidade de grupos.
+3. A quantidade de consultas, seguida de um par `a b` para cada consulta. O programa informa se os dois elementos estão conectados.
+
+As quantidades de ligações e consultas podem ser zero. O programa encerra com erro se receber dados incompletos, quantidades inválidas ou índices fora do intervalo.
+
+Exemplo de entrada, digitada linha por linha após executar o programa:
 
 ```text
-Grupos iniciais: 6
-Caminho: 0
-Caminho: 1
-Após Union(0, 1): 5 grupos
-Caminho: 1 -> 0
-Caminho: 2
-Após Union(1, 2): 4 grupos
-Caminho: 3
-Caminho: 4
-Após Union(3, 4): 3 grupos
-Caminho: 0
-Caminho: 2 -> 0
-Após Union(0, 2), repetida: 3 grupos
+6
+4
+0 1
+1 2
+3 4
+0 2
+3
+0 2
+0 4
+5 5
 ```
 
-O arquivo `main.c` contém outras duas etapas comentadas: uma busca em um único elemento e uma demonstração da compressão de caminho. Para executá-las, deixe apenas o bloco desejado ativo e compile novamente.
+O exemplo cria seis elementos, faz quatro ligações e realiza três consultas. A última ligação é repetida, por isso a quantidade de grupos continua em três. Ao receber a entrada por redirecionamento, a saída é:
+
+```text
+Quantidade de elementos: Grupos iniciais: 6
+Quantidade de ligações: Ligação 1 (a b): Após Union(0, 1): 5 grupos
+Ligação 2 (a b): Após Union(1, 2): 4 grupos
+Ligação 3 (a b): Após Union(3, 4): 3 grupos
+Ligação 4 (a b): Após Union(0, 2): 3 grupos
+Quantidade de consultas: Consulta 1 (a b): 0 e 2 estão conectados.
+Consulta 2 (a b): 0 e 4 estão em grupos diferentes.
+Consulta 3 (a b): 5 e 5 estão conectados.
+```
+
+O arquivo `main.c` contém a execução interativa; a implementação de Find e Union fica em `union_find.c`.
 
 ## Visualizador interativo
 
@@ -77,7 +93,7 @@ As funções públicas estão declaradas em `union_find.h`. Os elementos são id
 | Função | Descrição |
 | --- | --- |
 | `uf_create(n)` | Cria a estrutura para `n` elementos. Retorna `NULL` se `n` não for positivo ou se houver falha de alocação. |
-| `uf_find(uf, x)` | Retorna a raiz de `x`, imprime o caminho percorrido e aplica compressão. Retorna `-1` para entrada inválida. |
+| `uf_find(uf, x)` | Retorna a raiz de `x` e aplica compressão de caminho. Retorna `-1` para entrada inválida. |
 | `uf_union(uf, a, b)` | Une os grupos e retorna `1`; retorna `0` se já pertencem ao mesmo grupo ou `-1` para entrada inválida. |
 | `uf_groups(uf)` | Retorna a quantidade de grupos ou `-1` se a estrutura for `NULL`. |
 | `uf_destroy(uf)` | Libera a memória da estrutura. O ponteiro de quem chamou não é alterado automaticamente. |
@@ -86,7 +102,7 @@ As funções públicas estão declaradas em `union_find.h`. Os elementos são id
 
 ```text
 .
-├── main.c                     Exemplos executados no terminal
+├── main.c                     Execução interativa no terminal
 ├── union_find.c               Implementação da estrutura
 ├── union_find.h               Interface das funções
 ├── Makefile                   Compilação e execução

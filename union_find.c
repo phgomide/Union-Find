@@ -1,12 +1,12 @@
 #include "union_find.h"
 #include <stdlib.h>
-#include <stdio.h>
+
 
 struct union_find{
     int *parent; // Aponta para o vetor de inteiro que é o pai
     int *size; // Aponta para o tamanho de cada grupo dado todos os elementos
     int count; // Quando elementos existem
-    int groups; // Quantos grupos existem
+    int groups; // Quantos grupos existemcd
 };
 
 UnionFind *uf_create(int n){
@@ -87,12 +87,9 @@ int uf_find(UnionFind *uf, int x){
     da memória que definimos anteiormente, que pode ou dar erro ou pegar lixo de memória */
 
     int root = x; // Adicionando uma var auxiliar para evitar perder o x
-    printf("Caminho: ");
     while(uf->parent[root] != root){
-        printf("%d -> ", root);
         root = uf->parent[root]; // Agora o root vai receber o valor do pai do elemento
     }
-    printf("%d\n", root); // Mostra a raiz, inclusive quando x já é raiz.
 
     // Agora comprimimos o caminho percorrido até a raiz.
     while(x != root){

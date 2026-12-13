@@ -470,7 +470,7 @@ async function animatedFind(x) {
     await waitStep(400);
     if (state.pai[curr] === curr) break;
     const next = state.pai[curr];
-    highlightLine('f16', `O C acrescenta ${curr} -> ao caminho; o próximo é ${next}.`);
+    highlightLine('f17', `O próximo elemento no caminho é ${next}.`);
     await waitStep(320);
     highlightLine('f17', `Subindo de ${curr} para ${next}.`);
     await animatePulse(curr, next);
@@ -742,18 +742,12 @@ function updateVariant() {
     "f14",
     "    int root = x; // Adicionando uma var auxiliar para evitar perder o x"
   ],
-  [
-    "f14a",
-    "    printf(\"Caminho: \");"
-  ],
+
   [
     "f15",
     "    while(uf->parent[root] != root){"
   ],
-  [
-    "f16",
-    "        printf(\"%d -> \", root);"
-  ],
+
   [
     "f17",
     "        root = uf->parent[root]; // Agora o root vai receber o valor do pai do elemento"
@@ -762,10 +756,7 @@ function updateVariant() {
     "f18",
     "    }"
   ],
-  [
-    "f19",
-    "    printf(\"%d\\n\", root); // Mostra a raiz, inclusive quando x já é raiz."
-  ],
+
   [
     "f20",
     "    // Agora comprimimos o caminho percorrido até a raiz."
@@ -934,7 +925,11 @@ function updateVariant() {
   ]
 ];
   // As variantes mantêm os trechos comuns ao C e sinalizam as alterações didáticas.
-  if (!state.compression) findRows.splice(19, 7, ['f21', '    // Variante ilustrativa: sem compressão de caminho.']);
+  if (!state.compression) {
+    const inicio = findRows.findIndex(([key]) => key === 'f21');
+    const fim = findRows.findIndex(([key]) => key === 'f25');
+    findRows.splice(inicio, fim - inicio + 1, ['f21', '    // Variante ilustrativa: sem compressão de caminho.']);
+  }
   if (state.policy === 'simple') {
     unionRows.splice(22, 7,
       ['u27', '    uf->parent[rb] = ra;'],
