@@ -1,4 +1,3 @@
-
 # Union-Find em C
 
 Projeto desenvolvido para a disciplina de Estrutura de Dados I da UFPB. A proposta é implementar a estrutura Union-Find e mostrar, no terminal e em um visualizador interativo, como os elementos são organizados em conjuntos disjuntos.
@@ -9,7 +8,7 @@ O repositório também inclui os slides usados para explicar o algoritmo e suas 
 - Matrícula: 20250018172
 - Algoritmo escolhido: Union-Find (conjuntos disjuntos)
 
-Vídeo da apresentação: link ainda não disponível.
+Vídeo da apresentação: [assistir no YouTube](https://www.youtube.com/watch?v=z5yS6vAdQyg). Publicação programada para 14/12/2026 às 7h.
 
 ## Como funciona
 
